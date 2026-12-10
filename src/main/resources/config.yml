@@ -1,3 +1,8 @@
+# Players who get rescued. Only these players are teleported out of the void.
+# Manage them in game with /voidrescue add <player>, /voidrescue remove <player>
+# and /voidrescue list. Entries look like  PlayerName: uuid  (leave this empty to start).
+players: {}
+
 # How the trigger height is worked out:
 #   VOID    - trigger when a player is `depth` blocks below the bottom of the world
 #             (the world's minimum build height, -64 in a normal overworld, 0 in the End).

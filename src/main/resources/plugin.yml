@@ -2,17 +2,14 @@ name: VoidRescue
 version: ${version}
 main: dev.voidrescue.VoidRescue
 api-version: "1.21"
-description: Teleports players to a set location when they fall into the void or below bedrock.
+description: Teleports chosen players to a set location when they fall into the void or below bedrock.
 commands:
   voidrescue:
     description: Manage VoidRescue
-    usage: /<command> <set|info|reload|message>
+    usage: /<command> <add|remove|list|set|depth|info|reload|message>
     aliases: [vr]
     permission: voidrescue.admin
 permissions:
   voidrescue.admin:
     description: Use /voidrescue
     default: op
-  voidrescue.bypass:
-    description: Not teleported when falling into the void
-    default: false
