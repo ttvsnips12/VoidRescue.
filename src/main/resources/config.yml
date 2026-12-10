@@ -1,0 +1,28 @@
+# How the trigger height is worked out:
+#   VOID    - trigger when a player is `depth` blocks below the bottom of the world
+#             (the world's minimum build height, -64 in a normal overworld, 0 in the End).
+#   BEDROCK - trigger when a player is `depth` blocks below `bedrock-y`.
+#             Use this if you extended the world downward (for example with DeepBuild).
+mode: VOID
+depth: 40
+bedrock-y: -64
+
+# Worlds the rescue applies to. An empty list means every world.
+worlds: []
+
+# Where players are sent. Set it in game with /voidrescue set.
+# If this is empty, players go to the spawn of the world they fell in.
+destination:
+  world: ""
+  x: 0.0
+  y: 0.0
+  z: 0.0
+  yaw: 0.0
+  pitch: 0.0
+
+# Cancel fall damage and speed when teleporting.
+reset-fall-damage: true
+
+messages:
+  teleported: "<yellow>You fell into the void and were brought back.</yellow>"
+  # Set to "" to turn the message off.
