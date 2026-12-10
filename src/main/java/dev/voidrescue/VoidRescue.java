@@ -25,6 +25,8 @@ public final class VoidRescue extends JavaPlugin implements Listener, TabExecuto
 
     private enum Mode { VOID, BEDROCK }
 
+    private static final String DEFAULT_MESSAGE = "<yellow>You fell into the void and were brought back.</yellow>";
+
     private Mode mode;
     private double depth;
     private int bedrockY;
@@ -142,6 +144,26 @@ public final class VoidRescue extends JavaPlugin implements Listener, TabExecuto
                 loadSettings();
                 sender.sendMessage("VoidRescue config reloaded.");
             }
+            case "message" -> {
+                if (args.length < 2) {
+                    sender.sendMessage("Usage: /" + label + " message <on|off|your text>");
+                    sender.sendMessage("Currently: " + (message == null || message.isBlank() ? "off" : message));
+                    return true;
+                }
+                String value = String.join(" ", java.util.Arrays.copyOfRange(args, 1, args.length));
+                if (value.equalsIgnoreCase("off")) {
+                    getConfig().set("messages.teleported", "");
+                    sender.sendMessage("Teleport message turned off.");
+                } else if (value.equalsIgnoreCase("on")) {
+                    getConfig().set("messages.teleported", DEFAULT_MESSAGE);
+                    sender.sendMessage("Teleport message turned on.");
+                } else {
+                    getConfig().set("messages.teleported", value);
+                    sender.sendMessage("Teleport message updated.");
+                }
+                saveConfig();
+                loadSettings();
+            }
             case "info" -> {
                 Location dest = destination();
                 sender.sendMessage("Mode: " + mode + ", depth: " + depth
@@ -156,7 +178,7 @@ public final class VoidRescue extends JavaPlugin implements Listener, TabExecuto
                         : String.format("Destination: %s %.1f %.1f %.1f",
                                 dest.getWorld().getName(), dest.getX(), dest.getY(), dest.getZ()));
             }
-            default -> sender.sendMessage("Usage: /" + label + " <set|info|reload>");
+            default -> sender.sendMessage("Usage: /" + label + " <set|info|reload|message>");
         }
         return true;
     }
@@ -164,8 +186,12 @@ public final class VoidRescue extends JavaPlugin implements Listener, TabExecuto
     @Override
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
         if (args.length == 1) {
-            return List.of("set", "info", "reload").stream()
+            return List.of("set", "info", "reload", "message").stream()
                     .filter(s -> s.startsWith(args[0].toLowerCase(Locale.ROOT))).toList();
+        }
+        if (args.length == 2 && args[0].equalsIgnoreCase("message")) {
+            return List.of("on", "off").stream()
+                    .filter(s -> s.startsWith(args[1].toLowerCase(Locale.ROOT))).toList();
         }
         return List.of();
     }

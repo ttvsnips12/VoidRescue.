@@ -6,7 +6,7 @@ description: Teleports players to a set location when they fall into the void or
 commands:
   voidrescue:
     description: Manage VoidRescue
-    usage: /<command> <set|info|reload>
+    usage: /<command> <set|info|reload|message>
     aliases: [vr]
     permission: voidrescue.admin
 permissions:
