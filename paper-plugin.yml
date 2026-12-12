@@ -1,0 +1,9 @@
+main: net.mcreator.theringssmpplugin.TheringssmppluginMod
+name: TheRingsSmpPlugin
+version: 1.1.0
+authors: [krist, MCreator]
+bootstrapper: net.mcreator.theringssmpplugin.TheringssmppluginModBootstrap
+website: https://mcreator.net
+api-version: '1.21.11'
+
+commands:
